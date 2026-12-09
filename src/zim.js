@@ -59257,6 +59257,156 @@ RETURNS obj for chaining
 // SUBSECTION HIT TESTS
 
 /*--
+obj.hitTest = function(b, num, margin, boundsCheck, inside, reg, target, x, y)
+
+hitTest
+zim DisplayObject method
+
+DESCRIPTION
+A universal hit test method that automatically inspects the types of both objects 
+and routes to the most efficient hit test method. 
+It handles fast equation-based tests (hitTestCircles, hitTestCircleRect, hitTestBounds), 
+shape-based point checks (hitTestCircle, hitTestRect, hitTestPath), 
+and coordinate tests (hitTestPoint, hitTestReg).
+
+Orientation does not matter. e.g., star.hitTest(circle) and circle.hitTest(star) 
+will both correctly test the star's shape against points around the circle.
+
+SEE: https://zimjs.com/tips.html#HITTEST
+
+NOTE: Both display objects must be on the stage.
+NOTE: Containers and complex shapes without specific geometry fall back to hitTestBounds().
+
+EXAMPLE
+// Changing something once if hitting or not hitting 
+// this is important for instance if playing a sound or adding to a score
+const circle = new Circle().center().drag();
+const rect = new Rectangle().loc(100,100);
+circle.on("pressmove", ()=>{
+	const hit = circle.hitTest(rect);
+	if (hit && circle.color!=red) {
+		circle.color = red;
+		S.update();
+	} else if (!hit && circle.color==red) {
+		circle.color = black;
+		S.update();
+	}
+});
+END EXAMPLE
+
+EXAMPLE
+// Complex shape to Circle (automatically places points on the Circle to test the Poly shape)
+const hit = star.hitTest(ball)
+END EXAMPLE
+
+EXAMPLE
+// Point testing global coordinates or mouse position
+const hit = box.hitTest(F.mouseX, F.mouseY);
+END EXAMPLE
+
+EXAMPLE
+// Using ZIM DUO configuration object with margin
+const hit = circle.hitTest({target: paddle, margin: 10});
+END EXAMPLE
+
+PARAMETERS
+** supports DUO - parameters or single object with properties below
+b - the target DisplayObject, or an [x, y] Array, or an {x, y} Point object
+num - (default null) number of perimeter points to check when shape testing (hitTestCircle, hitTestRect, hitTestPath)
+margin - (default 0) extra pixel padding or negative inset when testing equations (hitTestCircles, hitTestCircleRect, hitTestBounds)
+boundsCheck - (default true) performs a fast bounds pre-check before executing shape-based point testing
+inside - (default false) set to true to test interior points as well as the perimeter for hitTestCircle and hitTestRect
+reg - (default false) set to true to test against the registration point of target via hitTestReg
+target - (default null) DUO alias for parameter b
+x - (default null) global x coordinate when testing a point directly (e.g., obj.hitTest(x, y) or via DUO)
+y - (default null) global y coordinate when testing a point directly
+
+RETURNS Boolean - true if hitting, false if not
+
+SEE ALSO
+hitTestPoint, hitTestReg, hitTestRect, hitTestCircle, hitTestCircles, hitTestCircleRect, hitTestBounds, hitTestPath, hitTestGrid
+
+--*///+34.99
+
+	zim.hitTest = function(a, b, num, margin, boundsCheck, inside, reg, target, x, y) {
+		var sig = "a, b, num, margin, boundsCheck, inside, reg, target, x, y";
+		var duo; if (duo = zob(zim.hitTest, arguments, sig)) return duo;
+
+		if (zot(a)) return false;
+		if (zot(b) && !zot(target)) b = target;
+
+		// Support point coordinates passed as {x, y} or (x, y)
+		if (!zot(x) && !zot(y)) return a.hitTestPoint(x, y, boundsCheck);
+		if (typeof b === "number" && typeof num === "number") return a.hitTestPoint(b, num, boundsCheck);
+		if (Array.isArray(b) && typeof b[0] === "number" && typeof b[1] === "number") return a.hitTestPoint(b[0], b[1], boundsCheck);
+		if (b && typeof b.x === "number" && typeof b.y === "number" && !b.stage && !b.type && !b.getBounds) {
+			return a.hitTestPoint(b.x, b.y, boundsCheck);
+		}
+
+		if (zot(b)) return false;
+
+		// Both display objects must be on stage
+		if (!a.stage || !b.stage) return false;
+
+		// Explicit registration test
+		if (reg) return a.hitTestReg(b, boundsCheck);
+
+		var typeA = a.type;
+		var typeB = b.type;
+
+		// 1. Two Circles (Fast Equation)
+		if (typeA == "Circle" && typeB == "Circle") {
+			return a.hitTestCircles(b, margin);
+		}
+
+		// 2. Circle and Rectangle (Fast Equation)
+		if (typeA == "Circle" && typeB == "Rectangle") {
+			return a.hitTestCircleRect(b, margin);
+		}
+		if (typeA == "Rectangle" && typeB == "Circle") {
+			return b.hitTestCircleRect(a, margin);
+		}
+
+		// 3. Two Rectangles (Fast Equation)
+		if (typeA == "Rectangle" && typeB == "Rectangle") {
+			return a.hitTestBounds(b, margin);
+		}
+
+		// 4. Squiggle or Blob Paths
+		if (typeB == "Blob" || typeB == "Squiggle") {
+			return a.hitTestPath(b, num);
+		}
+		if (typeA == "Blob" || typeA == "Squiggle") {
+			return b.hitTestPath(a, num);
+		}
+
+		// 5. Circle and Complex Shape (Shape tests points on Circle)
+		if (typeB == "Circle") {
+			return a.hitTestCircle(b, num, boundsCheck, inside);
+		}
+		if (typeA == "Circle") {
+			return b.hitTestCircle(a, num, boundsCheck, inside);
+		}
+
+		// 6. Rectangle and Complex Shape (Shape tests points on Rect)
+		if (typeB == "Rectangle") {
+			return a.hitTestRect(b, num, boundsCheck, inside);
+		}
+		if (typeA == "Rectangle") {
+			return b.hitTestRect(a, num, boundsCheck, inside);
+		}
+
+		// 7. General DisplayObjects / Containers Fallback
+		if (a.hitTestBounds && b.getBounds) {
+			return a.hitTestBounds(b, margin);
+		}
+
+		return false;
+	};//-34.99
+
+
+
+/*--
 obj.hitTestPoint = function(x, y, boundsCheck)
 
 hitTestPoint
@@ -59289,7 +59439,7 @@ x and y - the point we are testing to see if it hits the shape of the object
 boundsCheck (default true) do a bounds check first (faster) but if bounds are wrong - might not work
 
 RETURNS a Boolean true if hitting, false if not
---*///+35
+--*///+35	
 	zim.hitTestPoint = function(obj, x, y, boundsCheck) {
 		if (!zim.zimhtp) {z_d("35"); zim.zimhtp=true;}
 		if (!obj.stage || zot(x) || zot(y)) return false;
@@ -59306,7 +59456,7 @@ RETURNS a Boolean true if hitting, false if not
 		var point = {x:x, y:y};
 		if (obj.image || obj.spriteSheet || obj.type == "Shape") point = obj.globalToLocal(point.x, point.y);
 		else point = obj.globalToLocal(point.x*zim.scaX,point.y*zim.scaY);
-		return obj.hitTest(point.x, point.y);
+		return obj.cjsHitTest(point.x, point.y);
 	};//-35
 
 /*--
@@ -59337,6 +59487,7 @@ boundsCheck (default true) do a bounds check first (faster) but if bounds are wr
 
 RETURNS a Boolean true if hitting, false if not
 --*///+36
+	createjs.DisplayObject.prototype.cjsHitTest = createjs.DisplayObject.prototype.hitTest;
 	zim.hitTestReg = function(a, b, boundsCheck) {
 		if (!zim.zimhtr) {z_d("36"); zim.zimhtr=true;}
 		if (!a.stage || !b.stage) return false;
@@ -59353,7 +59504,7 @@ RETURNS a Boolean true if hitting, false if not
 		}
 		if (a.image || a.spriteSheet || a.type == "Shape") point = a.globalToLocal(point.x, point.y);
 		else point = a.globalToLocal(point.x*zim.scaX,point.y*zim.scaY);
-		return a.hitTest(point.x, point.y);
+		return a.cjsHitTest(point.x, point.y);
 	};//-36
 
 /*--
@@ -59411,7 +59562,7 @@ RETURNS a Boolean true if hitting, false if not
 		function test(point) {
 			if (a.image || a.spriteSheet || a.type == "Shape") point = a.globalToLocal(point.x, point.y);
 			else point = a.globalToLocal(point.x*zim.scaX,point.y*zim.scaY);
-			if (a.hitTest(point.x, point.y)) return true;
+			if (a.cjsHitTest(point.x, point.y)) return true;
 		}
 		var centerX = bounds.x+bounds.width/2;
 		var centerY = bounds.y+bounds.height/2;
@@ -59552,7 +59703,7 @@ RETURNS a Boolean true if hitting, false if not
 		function test(point) {
 			if (a.image || a.spriteSheet || a.type == "Shape") point = a.globalToLocal(point.x, point.y);
 			else point = a.globalToLocal(point.x*zim.scaX,point.y*zim.scaY);
-			if (a.hitTest(point.x, point.y)) return true;
+			if (a.cjsHitTest(point.x, point.y)) return true;
 		}
 		var centerX = bounds.x+bounds.width/2;
 		var centerY = bounds.y+bounds.height/2;
@@ -59882,7 +60033,7 @@ RETURNS a Boolean true if hitting (or an array of {x,y} points if returnPoints i
 			var p;
 			if (a.image || a.spriteSheet || a.type == "Shape") p = a.globalToLocal(point.x, point.y);
 			else p = a.globalToLocal(point.x*zim.scaX,point.y*zim.scaY);
-			if (a.hitTest(p.x, p.y)) {
+			if (a.cjsHitTest(p.x, p.y)) {
 				if (returnPoints) pointsHitting.push({x:Math.round(point.x),y:Math.round(point.y)});
 				else if (returnPercent) percentHitting = i/points.length*100; 
 				else return true;				
@@ -60930,6 +61081,8 @@ RETURNS the target for chaining (or null if no target is provided and run on zim
 		if (set.scale) {set.scaleX = set.scaleY = set.scale; delete set.scale;}
 		if (!zot(override)) cjsProps.override = override;
 		if (zot(drag)) drag = false;
+		// should be obj not cjsProps
+		// if (zot(startPaused)) startPaused = drag&&obj.path?true:false;
 		if (zot(startPaused)) startPaused = drag&&cjsProps.path?true:false;
 		if (zot(dynamic)) dynamic = false;
 		if (zot(clamp)) clamp = true;
@@ -101016,6 +101169,8 @@ function zimify(obj, a, b, c, d, list) {
 	if (obj && obj.noDrag) return obj;
 	if (list !== true) list = null;
 
+	createjs.DisplayObject.prototype.cjsHitTest = createjs.DisplayObject.prototype.hitTest;
+	
 	var displayMethods = {
 		drag:function(boundary, axis, overCursor, dragCursor, all, swipe, localBoundary, onTop, surround, slide, slideFactor, slideSnap, slideSnapDamp, reg, removeTweens, startBounds, rect, currentTarget) {
 			if (isDUO(arguments)) {arguments[0].obj = this; return zim.drag(arguments[0]);}
@@ -101124,6 +101279,10 @@ function zimify(obj, a, b, c, d, list) {
 		noShake:function() {
 			if (isDUO(arguments)) {arguments[0].obj = this; return zim.noShake(arguments[0]);}
 			else {return zim.noShake(this);}
+		},
+		hitTest:function(b, num, margin, boundsCheck, inside, reg, target, x, y) {
+			if (isDUO(arguments)) {arguments[0].obj = this; return zim.hitTest(arguments[0]);}
+			else {return zim.hitTest(this, b, num, margin, boundsCheck, inside, reg, target, x, y);}			
 		},
 		hitTestPoint:function(x, y, boundsCheck) {
 			return zim.hitTestPoint(this, x, y, boundsCheck);
@@ -108164,6 +108323,7 @@ export let turn = zim.turn;
 export let noTurn = zim.noTurn;
 export let shake = zim.shake;
 export let noShake = zim.noShake;
+export let hitTest = zim.hitTest;
 export let hitTestPoint = zim.hitTestPoint;
 export let hitTestReg = zim.hitTestReg;
 export let hitTestRect = zim.hitTestRect;

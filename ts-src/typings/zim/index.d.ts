@@ -230,14 +230,15 @@ declare namespace zim {
 		noContactEnd(): this
 		puppet(o: DisplayObject): this
 		noPuppet(): this
+		hitTest(other: DisplayObject | number | [] | {}, num?: number, margin?: number, boundsCheck?: boolean, inside?: boolean, reg?: boolean, target?: DisplayObject | number | [] | {}, x?: number, y?: number): boolean
 		hitTestPoint(x: number, y: number, boundsCheck?: boolean): boolean
 		hitTestReg(other: DisplayObject): boolean
 		hitTestRect(other: DisplayObject, num?: number, boundsCheck?: boolean, inside?: boolean): boolean
 		hitTestRectPoint(x: number, y: number, margin?: number): boolean
 		hitTestCircle(other: DisplayObject, num?: number, boundsCheck?: boolean, inside?: boolean): boolean
 		hitTestCirclePoint(x: number, y: number, margin?: number): boolean
-		hitTestCircleRect(other: DisplayObject, margin?: number): boolean
 		hitTestCircles(other: DisplayObject, margin?: number): boolean
+		hitTestCircleRect(other: DisplayObject, margin?: number): boolean
 		hitTestBounds(other: DisplayObject, margin?: number, boundsShape?: boolean): boolean
 		boundsToGlobal(rect: createjs.Rectangle | { x: number, y: number, width: number, height: number }, flip?: boolean): createjs.Rectangle
 		resetBounds(width_or_boundsX?: number, height_or_boundsY?: number, width?: number, height?: number): this
@@ -832,14 +833,15 @@ declare namespace zim {
 		contactEnd(call: Function): this
 		noContact(): this
 		noContactEnd(): this
-				puppet(o: DisplayObject): this
+		puppet(o: DisplayObject): this
 		noPuppet(): this
+        hitTest(other: DisplayObject | number | [] | {}, num?: number, margin?: number, boundsCheck?: boolean, inside?: boolean, reg?: boolean, target?: DisplayObject | number | [] | {}, x?: number, y?: number): boolean
 		hitTestPoint(x: number, y: number, boundsCheck?: boolean): boolean
 		hitTestReg(other: DisplayObject): boolean
-	hitTestRect(other: DisplayObject, num?: number, boundsCheck?: boolean, inside?: boolean): boolean
-	hitTestRectPoint(x: number, y: number, margin?: number): boolean
-	hitTestCircle(other: DisplayObject, num?: number, boundsCheck?: boolean, inside?: boolean): boolean
-	hitTestCirclePoint(x: number, y: number, margin?: number): boolean
+        hitTestRect(other: DisplayObject, num?: number, boundsCheck?: boolean, inside?: boolean): boolean
+        hitTestRectPoint(x: number, y: number, margin?: number): boolean
+        hitTestCircle(other: DisplayObject, num?: number, boundsCheck?: boolean, inside?: boolean): boolean
+        hitTestCirclePoint(x: number, y: number, margin?: number): boolean
 		hitTestCircles(other: DisplayObject, margin?: number): boolean
 		hitTestCircleRect(other: DisplayObject, margin?: number): boolean
 		hitTestBounds(other: DisplayObject, margin?: number, boundsShape?: boolean): boolean
@@ -1013,14 +1015,15 @@ declare namespace zim {
 		contactEnd(call: Function): this
 		noContact(): this
 		noContactEnd(): this
-				puppet(o: DisplayObject): this
+		puppet(o: DisplayObject): this
 		noPuppet(): this
+        hitTest(other: DisplayObject | number | [] | {}, num?: number, margin?: number, boundsCheck?: boolean, inside?: boolean, reg?: boolean, target?: DisplayObject | number | [] | {}, x?: number, y?: number): boolean
 		hitTestPoint(x: number, y: number, boundsCheck?: boolean): boolean
 		hitTestReg(other: DisplayObject): boolean
-	hitTestRect(other: DisplayObject, num?: number, boundsCheck?: boolean, inside?: boolean): boolean
-	hitTestRectPoint(x: number, y: number, margin?: number): boolean
-	hitTestCircle(other: DisplayObject, num?: number, boundsCheck?: boolean, inside?: boolean): boolean
-	hitTestCirclePoint(x: number, y: number, margin?: number): boolean
+        hitTestRect(other: DisplayObject, num?: number, boundsCheck?: boolean, inside?: boolean): boolean
+        hitTestRectPoint(x: number, y: number, margin?: number): boolean
+        hitTestCircle(other: DisplayObject, num?: number, boundsCheck?: boolean, inside?: boolean): boolean
+        hitTestCirclePoint(x: number, y: number, margin?: number): boolean
 		hitTestCircles(other: DisplayObject, margin?: number): boolean
 		hitTestCircleRect(other: DisplayObject, margin?: number): boolean
 		hitTestBounds(other: DisplayObject, margin?: number, boundsShape?: boolean): boolean
@@ -1202,14 +1205,15 @@ declare namespace zim {
 		contactEnd(call: Function): this
 		noContact(): this
 		noContactEnd(): this
-				puppet(o: DisplayObject): this
+		puppet(o: DisplayObject): this
 		noPuppet(): this
+        hitTest(other: DisplayObject | number | [] | {}, num?: number, margin?: number, boundsCheck?: boolean, inside?: boolean, reg?: boolean, target?: DisplayObject | number | [] | {}, x?: number, y?: number): boolean
 		hitTestPoint(x: number, y: number, boundsCheck?: boolean): boolean
 		hitTestReg(other: DisplayObject): boolean
-	hitTestRect(other: DisplayObject, num?: number, boundsCheck?: boolean, inside?: boolean): boolean
-	hitTestRectPoint(x: number, y: number, margin?: number): boolean
-	hitTestCircle(other: DisplayObject, num?: number, boundsCheck?: boolean, inside?: boolean): boolean
-	hitTestCirclePoint(x: number, y: number, margin?: number): boolean
+        hitTestRect(other: DisplayObject, num?: number, boundsCheck?: boolean, inside?: boolean): boolean
+        hitTestRectPoint(x: number, y: number, margin?: number): boolean
+        hitTestCircle(other: DisplayObject, num?: number, boundsCheck?: boolean, inside?: boolean): boolean
+        hitTestCirclePoint(x: number, y: number, margin?: number): boolean
 		hitTestCircles(other: DisplayObject, margin?: number): boolean
 		hitTestCircleRect(other: DisplayObject, margin?: number): boolean
 		hitTestBounds(other: DisplayObject, margin?: number, boundsShape?: boolean): boolean
@@ -1407,14 +1411,15 @@ declare namespace zim {
 		contactEnd(call: Function): this
 		noContact(): this
 		noContactEnd(): this
-				puppet(o: DisplayObject): this
+		puppet(o: DisplayObject): this
 		noPuppet(): this
+        hitTest(other: DisplayObject | number | [] | {}, num?: number, margin?: number, boundsCheck?: boolean, inside?: boolean, reg?: boolean, target?: DisplayObject | number | [] | {}, x?: number, y?: number): boolean
 		hitTestPoint(x: number, y: number, boundsCheck?: boolean): boolean
 		hitTestReg(other: DisplayObject): boolean
-	hitTestRect(other: DisplayObject, num?: number, boundsCheck?: boolean, inside?: boolean): boolean
-	hitTestRectPoint(x: number, y: number, margin?: number): boolean
-	hitTestCircle(other: DisplayObject, num?: number, boundsCheck?: boolean, inside?: boolean): boolean
-	hitTestCirclePoint(x: number, y: number, margin?: number): boolean
+        hitTestRect(other: DisplayObject, num?: number, boundsCheck?: boolean, inside?: boolean): boolean
+        hitTestRectPoint(x: number, y: number, margin?: number): boolean
+        hitTestCircle(other: DisplayObject, num?: number, boundsCheck?: boolean, inside?: boolean): boolean
+        hitTestCirclePoint(x: number, y: number, margin?: number): boolean
 		hitTestCircles(other: DisplayObject, margin?: number): boolean
 		hitTestCircleRect(other: DisplayObject, margin?: number): boolean
 		hitTestBounds(other: DisplayObject, margin?: number, boundsShape?: boolean): boolean
@@ -1644,14 +1649,15 @@ declare namespace zim {
 		contactEnd(call: Function): this
 		noContact(): this
 		noContactEnd(): this
-				puppet(o: DisplayObject): this
+		puppet(o: DisplayObject): this
 		noPuppet(): this
+        hitTest(other: DisplayObject | number | [] | {}, num?: number, margin?: number, boundsCheck?: boolean, inside?: boolean, reg?: boolean, target?: DisplayObject | number | [] | {}, x?: number, y?: number): boolean
 		hitTestPoint(x: number, y: number, boundsCheck?: boolean): boolean
 		hitTestReg(other: DisplayObject): boolean
-	hitTestRect(other: DisplayObject, num?: number, boundsCheck?: boolean, inside?: boolean): boolean
-	hitTestRectPoint(x: number, y: number, margin?: number): boolean
-	hitTestCircle(other: DisplayObject, num?: number, boundsCheck?: boolean, inside?: boolean): boolean
-	hitTestCirclePoint(x: number, y: number, margin?: number): boolean
+        hitTestRect(other: DisplayObject, num?: number, boundsCheck?: boolean, inside?: boolean): boolean
+        hitTestRectPoint(x: number, y: number, margin?: number): boolean
+        hitTestCircle(other: DisplayObject, num?: number, boundsCheck?: boolean, inside?: boolean): boolean
+        hitTestCirclePoint(x: number, y: number, margin?: number): boolean
 		hitTestCircles(other: DisplayObject, margin?: number): boolean
 		hitTestCircleRect(other: DisplayObject, margin?: number): boolean
 		hitTestBounds(other: DisplayObject, margin?: number, boundsShape?: boolean): boolean
@@ -1821,14 +1827,15 @@ declare namespace zim {
 		contactEnd(call: Function): this
 		noContact(): this
 		noContactEnd(): this
-				puppet(o: DisplayObject): this
+		puppet(o: DisplayObject): this
 		noPuppet(): this
+        hitTest(other: DisplayObject | number | [] | {}, num?: number, margin?: number, boundsCheck?: boolean, inside?: boolean, reg?: boolean, target?: DisplayObject | number | [] | {}, x?: number, y?: number): boolean
 		hitTestPoint(x: number, y: number, boundsCheck?: boolean): boolean
 		hitTestReg(other: DisplayObject): boolean
-	hitTestRect(other: DisplayObject, num?: number, boundsCheck?: boolean, inside?: boolean): boolean
-	hitTestRectPoint(x: number, y: number, margin?: number): boolean
-	hitTestCircle(other: DisplayObject, num?: number, boundsCheck?: boolean, inside?: boolean): boolean
-	hitTestCirclePoint(x: number, y: number, margin?: number): boolean
+        hitTestRect(other: DisplayObject, num?: number, boundsCheck?: boolean, inside?: boolean): boolean
+        hitTestRectPoint(x: number, y: number, margin?: number): boolean
+        hitTestCircle(other: DisplayObject, num?: number, boundsCheck?: boolean, inside?: boolean): boolean
+        hitTestCirclePoint(x: number, y: number, margin?: number): boolean
 		hitTestCircles(other: DisplayObject, margin?: number): boolean
 		hitTestCircleRect(other: DisplayObject, margin?: number): boolean
 		hitTestBounds(other: DisplayObject, margin?: number, boundsShape?: boolean): boolean
