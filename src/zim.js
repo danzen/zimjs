@@ -20640,6 +20640,7 @@ added, click, dblclick, mousedown, mouseout, mouseover, pressdown (ZIM), pressmo
 		if (zot(controlType)) controlType = "straight";
 		if (zot(lockControlType)) lockControlType = DS.lockControlType!=null?DS.lockControlType:false;
 		if (zot(interactive)) interactive = DS.interactive!=null?DS.interactive:true;
+		this.mouseChildren = interactive; // <--- ADD THIS SO INITIAL FALSE IS HONORED
 		if (zot(showControls)) showControls = DS.showControls!=null?DS.showControls:interactive;
 		var _controls = showControls;
 		if (zot(lockControls)) lockControls = DS.lockControls!=null?DS.lockControls:!interactive;
@@ -21984,6 +21985,7 @@ added, click, dblclick, mousedown, mouseout, mouseover, pressdown (ZIM), pressmo
 			},
 			set: function(value) {
 				interactive = value;
+				that.mouseChildren = interactive;
 				_controls = interactive;
 				that.allowToggle = interactive;
 				that.editPoints = interactive;
@@ -94081,7 +94083,7 @@ zim.Frame = function(scaling, width, height, color, outerColor, ready, assets, p
 				that.dispatchEvent("mouseupplus");						
 			} else {
 				setTimeout(function() {
-					that.dispatchEvent("mouseupplus");
+					if (that) that.dispatchEvent("mouseupplus");
 				}, 30);	
 			}
 		}
@@ -97917,7 +97919,7 @@ added, click, dblclick, mousedown, mouseout, mouseover, pressdown (ZIM), pressmo
 					} 
                     setTimeout(function () {						
                         that.dispatchEvent("ready");
-                        that.dispatchEvent("complete");               
+                        that.dispatchEvent("complete");
                     },20);
                 } else { // file			
                     var svgFile = zim.asset(svg);
@@ -98008,7 +98010,11 @@ SEE: https://zimjs.com/016/speech.html
 
 NOTE: The listen() method is currently not supported by Apple iOS Web - only Native apps (grr)
 But the talk() method works on iOS and Android Web - however, there seems to be one voice.
+
 NOTE: The talk() method on iOS currently does not work on mousedown - so use mobileUp:true on tap() or a pressup event
+
+NOTE: If the speech does not work on Windows - perhaps press Win+R, type services.msc
+and resart Windows Audio and Windows Audio Endpoint Builder services.
 
 NOTE: as of ZIM 5.5.0 the zim namespace is no longer required (unless zns is set to true before running zim)
 
